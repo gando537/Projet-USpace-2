@@ -1,0 +1,9 @@
+{
+  "accountUsername": "johndoe",
+  "travelers": [
+    {"name": "John", "category": "ADULT"},
+    {"name": "Jane", "category": "CHILD"}
+    ],
+  "cabinType": "DELUXE",
+  "bookingDateTime": "2084-04-08T12:30"
+}

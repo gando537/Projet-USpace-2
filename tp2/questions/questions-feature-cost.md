@@ -1,0 +1,8 @@
+# Questions sur la nouvelle fonctionnalité: Voir le coût de la réservation (Seulement pour IFT-6006)
+
+En lien avec l'exercice [Voir le coût de la réservation](../exercices/exercice-feature-cost.md).
+
+### 1. Expliquer votre implémentation en vous appuyant sur les principes SOLID+T et les concepts vus en classe. (environ 150-200 mots)
+
+On a isolé le calcul dans une classe dédiée (Single Responsibility): un BookingCostCalculator qui reçoit la réservation, la date de départ et renvoie un coût en BigDecimal arrondi au centième. Les tarifs (par cabine) et la règle de surcharge tardive sont des paramètres, ce qui rend l’algorithme ouvert à l’extension (nouvelles grilles, nouveaux pourcentages) sans modifier le calcul (Open/Closed). Le calcul reste substituable (Liskov): toute implémentation respectant l’interface produit un coût cohérent. L’interface de calcul est petite et ciblée (Interface Segregation). Le contrôleur/service ne connaît que l’abstraction (Dependency Inversion), ce qui facilite le test et le changement de source de prix.
+Pour respecter la contrainte “les réservations existantes conservent leur coût”, le coût est persisté dans la réservation au moment de la création (valeur immuable), et l’API GET /bookings/{id} ne le recalcule pas. Le formatage à deux décimales est maîtrisé par BigDecimal avec setScale(2, HALF_UP) au point d’écriture. Côté tests (TDD), on a rédigé des cas given/when/then couvrant: tarifs par cabine, rabais enfant (≥7 jours), surcharge tardive (<7 jours), arrondi, et non-régression sur la valeur stockée. Ainsi, la logique métier est claire, testable et extensible sans endommager l’existant.
